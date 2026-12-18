@@ -131,6 +131,14 @@ public final class MeshRender {
         return (normal, position)
     }
 
+    /// Coverage mask of the mesh seen from (elev, azim), in the same pixel grid `bakeMulti`
+    /// samples view images with. Row-major [res*res].
+    public func silhouette(_ elev: Float, _ azim: Float, _ res: Int) -> [Bool] {
+        let (_, pc) = project(vtxPos, elev, azim)
+        let (fi, _) = SwiftRaster.rasterize(pc, faceArr, res)
+        return (fi .> 0).reshaped([res * res]).asType(.int32).asArray(Int32.self).map { $0 != 0 }
+    }
+
     /// UV-space rasterize → (tex_pos [T,T,3], tex_nrm [T,T,3], mask [T,T] bool).
     public func uvRasterize(_ texRes: Int) -> (MLXArray, MLXArray, MLXArray) {
         let nv = vtxUv.dim(0)

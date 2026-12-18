@@ -15,6 +15,7 @@ do {
     case "split-sheet":   try cmdSplitSheet(Args(rest, bools: shapeBools, known: splitSheetFlagNames))
     case "parity-mv":     try cmdParityMV(Args(rest))
     case "paint":         try cmdPaint(Args(rest, bools: paintBools, known: paintFlagNames))
+    case "project-photos": try cmdProjectPhotos(Args(rest, bools: ["probe", "mirror"], known: projectPhotosFlagNames))
     case "generate":      try cmdGenerate(Args(rest, bools: paintBools, known: generateFlagNames))
     case "parity-shape":  try cmdParityShape(Args(rest))
     case "parity-paint":  try cmdParityPaint(Args(rest))
